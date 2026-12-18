@@ -1,0 +1,9 @@
+{
+  "_note": "Synthetic advisors. clearance: public < client < restricted.",
+  "advisors": [
+    {"id": "A01", "name": "Morgan (synthetic)", "clients": ["C101", "C102"], "clearance": "client"},
+    {"id": "A02", "name": "Priya (synthetic)", "clients": ["C103", "C104"], "clearance": "client"},
+    {"id": "A03", "name": "Luis (synthetic)", "clients": ["C105"], "clearance": "client"},
+    {"id": "S01", "name": "Compliance supervisor (synthetic)", "clients": "*", "clearance": "restricted"}
+  ]
+}

@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 700" width="1100" height="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <style>
+      .box { fill: #ffffff; stroke: #334155; stroke-width: 1.4; }
+      .key { fill: #ffffff; stroke: #0f172a; stroke-width: 2.4; }
+      .t { font-size: 13px; font-weight: 600; fill: #0f172a; }
+      .s { font-size: 11px; fill: #475569; }
+      .z { font-size: 12px; font-weight: 700; letter-spacing: .02em; }
+      .ln { stroke: #334155; stroke-width: 1.4; fill: none; marker-end: url(#a); }
+      .lbl { font-size: 10.5px; fill: #334155; font-style: italic; }
+    </style>
+  </defs>
+
+  <rect width="1100" height="700" fill="#ffffff"/>
+  <text x="20" y="36" font-size="19" font-weight="700" fill="#0f172a">Governed knowledge layer for advisors: reference architecture</text>
+  <text x="20" y="58" class="s">Modeled on a solo, 90-day build for a wealth-management firm. No client details. Runnable with synthetic data in this repo.</text>
+
+  <!-- Zones -->
+  <rect x="20" y="76" width="790" height="236" rx="10" fill="#fff7ed" stroke="#f59e0b"/>
+  <text x="36" y="98" class="z" fill="#b45309">AWS · storage, ingestion pipelines, IAM / VPC boundary</text>
+  <rect x="830" y="76" width="250" height="500" rx="10" fill="#f0fdf4" stroke="#22c55e"/>
+  <text x="846" y="98" class="z" fill="#15803d">PINECONE · vector index</text>
+  <rect x="20" y="330" width="790" height="246" rx="10" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="36" y="352" class="z" fill="#1d4ed8">GCP · orchestration, speech-to-text, model routing</text>
+
+  <!-- Sources -->
+  <rect class="box" x="40" y="116" width="150" height="48" rx="8"/>
+  <text x="115" y="137" class="t" text-anchor="middle">Advisor texts</text>
+  <text x="115" y="153" class="s" text-anchor="middle">SMS threads</text>
+  <rect class="box" x="40" y="176" width="150" height="48" rx="8"/>
+  <text x="115" y="197" class="t" text-anchor="middle">Voicemails</text>
+  <text x="115" y="213" class="s" text-anchor="middle">via speech-to-text (GCP)</text>
+  <rect class="box" x="40" y="236" width="150" height="48" rx="8"/>
+  <text x="115" y="257" class="t" text-anchor="middle">Firm documents</text>
+  <text x="115" y="273" class="s" text-anchor="middle">split by section</text>
+
+  <path class="ln" d="M190,140 L220,172"/>
+  <path class="ln" d="M190,200 L220,200"/>
+  <path class="ln" d="M190,260 L220,228"/>
+
+  <!-- Ingest chain -->
+  <rect class="key" x="220" y="150" width="130" height="100" rx="8"/>
+  <text x="285" y="176" class="t" text-anchor="middle">1 · Legal gate</text>
+  <text x="285" y="196" class="s" text-anchor="middle">every record approved</text>
+  <text x="285" y="211" class="s" text-anchor="middle">by legal first;</text>
+  <text x="285" y="226" class="s" text-anchor="middle">unreviewed is skipped</text>
+
+  <rect class="box" x="370" y="150" width="130" height="100" rx="8"/>
+  <text x="435" y="176" class="t" text-anchor="middle">2 · Transcripts</text>
+  <text x="435" y="196" class="s" text-anchor="middle">garbled voicemails</text>
+  <text x="435" y="211" class="s" text-anchor="middle">dropped below a</text>
+  <text x="435" y="226" class="s" text-anchor="middle">confidence threshold</text>
+
+  <rect class="key" x="520" y="150" width="130" height="100" rx="8"/>
+  <text x="585" y="176" class="t" text-anchor="middle">3 · Scrub</text>
+  <text x="585" y="196" class="s" text-anchor="middle">SSNs, phones, emails,</text>
+  <text x="585" y="211" class="s" text-anchor="middle">accounts removed</text>
+  <text x="585" y="226" class="s" text-anchor="middle">before embedding</text>
+
+  <rect class="box" x="670" y="150" width="125" height="100" rx="8"/>
+  <text x="732" y="176" class="t" text-anchor="middle">4 · Tag</text>
+  <text x="732" y="196" class="s" text-anchor="middle">client, advisor,</text>
+  <text x="732" y="211" class="s" text-anchor="middle">timestamp,</text>
+  <text x="732" y="226" class="s" text-anchor="middle">compliance tier</text>
+
+  <path class="ln" d="M350,200 L370,200"/>
+  <path class="ln" d="M500,200 L520,200"/>
+  <path class="ln" d="M650,200 L670,200"/>
+  <path class="ln" d="M795,200 L860,200"/>
+
+  <rect class="box" x="860" y="150" width="190" height="100" rx="8"/>
+  <text x="955" y="182" class="t" text-anchor="middle">Embeddings + metadata</text>
+  <text x="955" y="202" class="s" text-anchor="middle">only approved, scrubbed,</text>
+  <text x="955" y="217" class="s" text-anchor="middle">tagged records</text>
+
+  <path class="ln" d="M955,250 L955,370"/>
+
+  <!-- Retrieval row -->
+  <rect class="box" x="40" y="370" width="170" height="60" rx="8"/>
+  <text x="125" y="394" class="t" text-anchor="middle">Advisor asks</text>
+  <text x="125" y="411" class="s" text-anchor="middle">CRM panel (Chrome ext.)</text>
+  <text x="125" y="424" class="s" text-anchor="middle">or Slack</text>
+  <path class="ln" d="M210,400 L250,400"/>
+
+  <rect class="key" x="250" y="370" width="220" height="60" rx="8"/>
+  <text x="360" y="394" class="t" text-anchor="middle">Entitlement filter</text>
+  <text x="360" y="411" class="s" text-anchor="middle">from the advisor's client list and</text>
+  <text x="360" y="424" class="s" text-anchor="middle">clearance, never from the question</text>
+  <path class="ln" d="M470,400 L860,400"/>
+  <text x="665" y="392" class="lbl" text-anchor="middle">filter applied before scoring</text>
+
+  <rect class="box" x="860" y="370" width="190" height="70" rx="8"/>
+  <text x="955" y="398" class="t" text-anchor="middle">Filtered search</text>
+  <text x="955" y="416" class="s" text-anchor="middle">records outside the filter</text>
+  <text x="955" y="430" class="s" text-anchor="middle">are never candidates</text>
+
+  <!-- Drafting row (flows right to left) -->
+  <path class="ln" d="M955,440 L955,510 L790,510"/>
+  <rect class="box" x="640" y="480" width="150" height="60" rx="8"/>
+  <text x="715" y="505" class="t" text-anchor="middle">Router</text>
+  <text x="715" y="522" class="s" text-anchor="middle">the task picks the model</text>
+
+  <rect class="box" x="428" y="460" width="190" height="46" rx="8"/>
+  <text x="523" y="480" class="t" text-anchor="middle">Extraction · OpenAI</text>
+  <text x="523" y="496" class="s" text-anchor="middle">fast, structured fields</text>
+  <rect class="box" x="428" y="516" width="190" height="46" rx="8"/>
+  <text x="523" y="536" class="t" text-anchor="middle">Synthesis + drafts · Claude</text>
+  <text x="523" y="552" class="s" text-anchor="middle">long context, grounded</text>
+  <path class="ln" d="M640,500 L618,486"/>
+  <path class="ln" d="M640,520 L618,536"/>
+
+  <rect class="box" x="245" y="480" width="160" height="60" rx="8"/>
+  <text x="325" y="505" class="t" text-anchor="middle">Pre-call brief</text>
+  <text x="325" y="522" class="s" text-anchor="middle">every line cites a record</text>
+  <path class="ln" d="M428,486 L405,500"/>
+  <path class="ln" d="M428,536 L405,520"/>
+
+  <rect class="key" x="40" y="480" width="185" height="60" rx="8"/>
+  <text x="132" y="503" class="t" text-anchor="middle">Advisor reviews, sends</text>
+  <text x="132" y="520" class="s" text-anchor="middle">the system has no send step</text>
+  <path class="ln" d="M245,510 L225,510"/>
+
+  <!-- Audit -->
+  <rect x="20" y="596" width="1060" height="56" rx="10" fill="#f8fafc" stroke="#64748b" stroke-dasharray="5 4"/>
+  <text x="550" y="620" class="t" text-anchor="middle">Append-only audit log</text>
+  <text x="550" y="638" class="s" text-anchor="middle">ingest report (what legal excluded, what was dropped, what was redacted) · every retrieval · every refusal · every brief and its sources</text>
+
+  <rect x="20" y="668" width="14" height="10" rx="2" class="key"/>
+  <text x="40" y="677" class="s">heavy border = a control a request cannot get past</text>
+</svg>

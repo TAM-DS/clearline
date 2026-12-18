@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clearline"
+version = "0.1.0"
+description = "Governed retrieval and pre-call briefs for financial advisors: legal gate, scrubbing before embedding, per-advisor access, cited drafts. Synthetic data."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+clearline = "clearline.cli:main"
+
+[tool.setuptools]
+packages = ["clearline"]
+
+[tool.setuptools.package-data]
+clearline = ["data/*.json", "data/*.jsonl", "data/docs/*.md"]

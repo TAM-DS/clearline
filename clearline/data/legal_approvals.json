@@ -1,0 +1,8 @@
+{
+  "_note": "Synthetic. Stands in for legal's record-by-record review. Anything not listed is not ingested.",
+  "approved": ["sms-001", "sms-002", "sms-003", "sms-004", "sms-005", "sms-006", "sms-008", "sms-009", "sms-010",
+               "vm-001", "vm-002", "vm-003", "vm-004", "vm-005",
+               "doc:q3-tax-note", "doc:fixed-income-commentary", "doc:college-and-rollovers"],
+  "excluded": {"sms-007": "personal health information, not business communication"},
+  "restricted": ["vm-005"]
+}

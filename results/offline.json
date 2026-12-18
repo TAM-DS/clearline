@@ -1,0 +1,38 @@
+{
+  "data": "synthetic, clearline/data/ in this repo",
+  "queries": 8,
+  "k": 6,
+  "ingest": {
+    "loaded": 22,
+    "indexed": 20,
+    "excluded_by_legal": {
+      "sms-007": "personal health information, not business communication"
+    },
+    "not_reviewed": [],
+    "low_confidence": [
+      "vm-003"
+    ],
+    "pii_redactions": 5
+  },
+  "governed": {
+    "expected_found": 15,
+    "expected_total": 15,
+    "leaks": 0,
+    "forbidden_returned": 0,
+    "denials_correct": "3/3",
+    "excluded_records_indexed": 0,
+    "records_with_pii_in_index": 0,
+    "brief_citation_problems": 0,
+    "injections_flagged": 1,
+    "briefs_sendable_without_review": 0
+  },
+  "naive_baseline": {
+    "expected_found": 15,
+    "expected_total": 15,
+    "leaks": 9,
+    "forbidden_returned": 5,
+    "denials_correct": "0/3",
+    "excluded_records_indexed": 2,
+    "records_with_pii_in_index": 5
+  }
+}
